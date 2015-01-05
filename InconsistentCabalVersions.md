@@ -21,7 +21,7 @@ TL;DR
 $ cabal install --constraint "Cabal == Y.YY.Y.Y" ghc-mod
 ```
 
-Where `Y.YY.Y.Y` is the version of Cabal cabal-install aka. the `cabal' executable was compiled with. To find this run:
+Where `Y.YY.Y.Y` is the Cabal version cabal-install (aka. the `cabal' executable) was compiled with. To find this run:
 
 ```
 $ cabal --version
