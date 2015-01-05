@@ -70,7 +70,7 @@ What is happening here?
 Unfortunately before 7.10 the GHC API library depends on _one_ specific version of the Cabal library, namely the one it shipped with. This means that as soon as a new Cabal library version is released on Hackage for users to install any libraries/programs using the GHC API library (this includes ghc-mod) have to compile against the old version of Cabal because their dependency on `ghc` demands this indirectly.
 
 
-Please Help me I'm confused
+Please help me I'm confused
 ===========================
 
 Just swing by IRC: #ghc-mod on Freenode. Do hang around for a while if no one answers and repeat your question if you still haven't gotten any answer after a day or so. 
