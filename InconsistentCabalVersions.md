@@ -13,6 +13,16 @@ https://github.com/kazu-yamamoto/ghc-mod/wiki/InconsistentCabalVersions)
 ```
 
 You're probably here because you got a message similar to the example above. If that is so read on.
+
+First you need to know which version of the Glorious Glasgow Haskell Compilation System you're using:
+
+```
+$ ghc --version
+The Glorious Glasgow Haskell Compilation System, version X.Y.Z
+```
+
+We're interested in the major version X.Y:
+
 GHC >= 7.10
 ===========
 
