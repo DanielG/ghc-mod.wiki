@@ -12,8 +12,7 @@ of the Cabal library. (See
 https://github.com/kazu-yamamoto/ghc-mod/wiki/InconsistentCabalVersions)
 ```
 
-You're probably here because you got a message similar to the example above. If that is so I shall explain what is happening here and how to fix it.
-
+You're probably here because you got a message similar to the example above. If that is so read on.
 GHC >= 7.10
 ===========
 
