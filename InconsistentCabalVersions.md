@@ -43,31 +43,35 @@ The `using version Y.YY.Y.Y of the Cabal library` line is where you'll find the 
 GHC < 7.10
 ==========
 
-In this case you have to recompile cabal-install using the version of Cabal GHC shipped with, sorry :(
+In this case you have to recompile cabal-install using a version of Cabal before 1.22.
 
 ```
-cabal install --constraint "Cabal == Y.YY.Y.Y cabal-install"
+cabal install --constraint "Cabal < 1.22" cabal-install
 ```
 
-Where Y.YY.Y.Y is GHC's builtin Cabal version, to find this:
-
-```
-$ ghc-pkg --global list | grep Cabal                                   ~ 
-    Cabal-Y.YY.Y.Y
-```
-
-If you're using ghc-mod with packages which use `Build-Type: Custom` you should probably also unregister all Cabal libraries other than the one that came with GHC otherwise stuff will break too.
-
+If you're using ghc-mod with packages which use `Build-Type: Custom` you should probably also unregister all versions of Cabal which are later than or equal to 1.22 otherwise stuff will probably break too.
 
 You're probably competent enough to filter out the offending instances of Cabal from the output of:
 ```
  $ ghc-pkg list | grep Cabal
+    Cabal-1.18.0.0
+    Cabal-1.22.0.0
+```
+
+Then use `ghc-pkg unregister` to make ghc forget about these instances.
+
+```
+$ ghc-pkg unregister Cabal-1.22.0.0
 ```
 
 What is happening here?
 -----------------------
 
-Unfortunately before 7.10 the GHC API library depends on _one_ specific version of the Cabal library, namely the one it shipped with. This means that as soon as a new Cabal library version is released on Hackage for users to install any libraries/programs using the GHC API library (this includes ghc-mod) have to compile against the old version of Cabal because their dependency on `ghc` demands this indirectly.
+Unfortunately before 7.10 the GHC API library depends on _one_ specific version of the Cabal library, namely the one it shipped with. This means that as soon as a new Cabal library version is released on Hackage for users to install any libraries/programs using the GHC API library (this includes ghc-mod) have to compile against the old version of Cabal because their dependency on `ghc` demands this indirectly. Now the Cabal library has this one very interesting datatype `LocalBuildInfo` which stores all the decisions Cabal made about programs, package versions, configuration flags and what have you during it's *configure* phase. Cabal stores this information on-disk in the `dist/setup-config` file. This datatype is also very volatile it was changed in every major version of Cabal since 1.16. ghc-mod needs some of this information to work properly with Cabal projects so we need some way to extract what we need from the on-disk representation of `LocalBuildInfo`.
+
+With past Cabal versions we were able to do this using a dirty hack because we knew `dist/setup-config`'s format was just a `show`'ed representation of `LocalBuildInfo`. However Cabal-1.22 changed the format of `dist/setup-config` to binary making this hack impossible.
+
+ghc-mod has a workaround for this problem for Cabal < 1.22 by extracting only the parts of the (quite large) on disk configuration type (`LocalBuildInfo` in Cabal speak) however Cabal-1.22 changed the format of this to a Binary encoded version of the datatype. This makes it impossible for ghc-mod to extract the information it needs to function.
 
 
 Please help me I'm confused
