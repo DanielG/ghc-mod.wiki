@@ -73,6 +73,9 @@ Now the Cabal library has this one very interesting datatype `LocalBuildInfo` wh
 
 With past Cabal versions we were able to do this using a dirty hack because we knew the on-disk format was just a *show*'ed `LocalBuildInfo` value. However Cabal-1.22 changed the format of `dist/setup-config` to binary making this hack impossible.
 
+Due to limited maintainer time the only feasible option to support Cabal-1.22 is therefore to require GHC >= 7.10 as that version removed the API library's dependency on Cabal. If you would like to fix this please tell us here: https://github.com/kazu-yamamoto/ghc-mod/issues/417 or on IRC.
+
+Please rest asured that this horrible situation is only temporary and I have a *grand master plan* that should fix all Cabal related problems of this kind. However this plan will require quite some time to implement but I hope to do this during the summer of 2015 so hold tight!
 
 Please help me I'm confused
 ===========================
