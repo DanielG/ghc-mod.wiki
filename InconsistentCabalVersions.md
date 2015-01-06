@@ -67,11 +67,11 @@ $ ghc-pkg unregister Cabal-1.22.0.0
 What is happening here?
 -----------------------
 
-Unfortunately before 7.10 the GHC API library depends on _one_ specific version of the Cabal library, namely the one it shipped with. This means that as soon as a new Cabal library version is released on Hackage for users to install any libraries/programs using the GHC API library (this includes ghc-mod) have to compile against the old version of Cabal because their dependency on `ghc` demands this indirectly. Now the Cabal library has this one very interesting datatype `LocalBuildInfo` which stores all the decisions Cabal made about programs, package versions, configuration flags and what have you during it's *configure* phase. Cabal stores this information on-disk in the `dist/setup-config` file. This datatype is also very volatile it was changed in every major version of Cabal since 1.16. ghc-mod needs some of this information to work properly with Cabal projects so we need some way to extract what we need from the on-disk representation of `LocalBuildInfo`.
+Unfortunately before 7.10 the GHC API library depends on _one_ specific version of the Cabal library, namely the one it shipped with. This means that as soon as a new Cabal library version is released on Hackage for users to install any libraries/programs using the GHC API library (this includes ghc-mod) have to compile against the old version of Cabal because their dependency on `ghc` demands this indirectly.
 
-With past Cabal versions we were able to do this using a dirty hack because we knew `dist/setup-config`'s format was just a `show`'ed representation of `LocalBuildInfo`. However Cabal-1.22 changed the format of `dist/setup-config` to binary making this hack impossible.
+Now the Cabal library has this one very interesting datatype `LocalBuildInfo` which stores all the decisions Cabal made about programs, package versions, configuration flags and what have you during it's *configure* phase. This datatype is very volatile and changed in every major version of Cabal since 1.16. ghc-mod needs some of the information in there to work properly with Cabal projects so we need some way to extract what we need from the on-disk representation of `LocalBuildInfo`.
 
-ghc-mod has a workaround for this problem for Cabal < 1.22 by extracting only the parts of the (quite large) on disk configuration type (`LocalBuildInfo` in Cabal speak) however Cabal-1.22 changed the format of this to a Binary encoded version of the datatype. This makes it impossible for ghc-mod to extract the information it needs to function.
+With past Cabal versions we were able to do this using a dirty hack because we knew the on-disk format was just a *show*'ed `LocalBuildInfo` value. However Cabal-1.22 changed the format of `dist/setup-config` to binary making this hack impossible.
 
 
 Please help me I'm confused
