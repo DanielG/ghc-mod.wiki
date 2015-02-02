@@ -41,7 +41,7 @@ Now we can recompile ghc-mod using this version of the Cabal library:
 $ cabal install --constraint "Cabal == Y.YY.Y.Y" ghc-mod
 ```
 
-If you installed ghc-mod in a sandbox or have some other weird setup please run this in the appropriate environment. (or `goto [Please help me I'm confused](#please-help-me-im-confused)`)
+If you installed ghc-mod in a sandbox or have some other weird setup please run this in the appropriate environment. (or see [Please help me I'm confused](#please-help-me-im-confused))
 
 GHC < 7.10
 ==========
