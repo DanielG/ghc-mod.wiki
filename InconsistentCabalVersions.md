@@ -12,7 +12,7 @@ of the Cabal library. (See
 https://github.com/kazu-yamamoto/ghc-mod/wiki/InconsistentCabalVersions)
 ```
 
-You're probably here because you got a message similar to the example above. If that is so read on.
+You're probably here because you got a message similar to the example above or because someone told you to read this :) If that is so read on.
 
 First you need to know which version of the Glorious Glasgow Haskell Compilation System you're using:
 
@@ -26,32 +26,35 @@ We're interested in the major version X.Y:
 GHC >= 7.10
 ===========
 
-```
-$ cabal install --constraint "Cabal == Y.YY.Y.Y" ghc-mod
-```
+To fix Cabal related problems in this case you we need to know the version of Cabal (the library) cabal-install (the `cabal` executable) was compiled with. To find this run:
 
-Where `Y.YY.Y.Y` is the Cabal version cabal-install (aka. the `cabal' executable) was compiled with. To find this run:
- 
 ```
 $ cabal --version
 cabal-install version Z.ZZ.Z.Z
 using version Y.YY.Y.Y of the Cabal library
 ```
+Where the `using version Y.YY.Y.Y of the Cabal library` line is where you'll find the version number we need. 
 
-The `using version Y.YY.Y.Y of the Cabal library` line is where you'll find the right version. 
+Now we can recompile ghc-mod using this version of the Cabal library:
+
+```
+$ cabal install --constraint "Cabal == Y.YY.Y.Y" ghc-mod
+```
+
+If you installed ghc-mod in a sandbox or have some other weird setup please run this in the appropriate environment. (or `goto [Please help me I'm confused](#please-help-me-im-confused)`)
 
 GHC < 7.10
 ==========
 
-In this case you have to recompile cabal-install using a version of Cabal before 1.22.
+In this case you have to recompile cabal-install using a version of Cabal before 1.22. (See [What is happening here?](#what-is-happening-here) for why)
 
 ```
 cabal install --constraint "Cabal < 1.22" cabal-install
 ```
 
-If you're using ghc-mod with packages which use `Build-Type: Custom` you should probably also unregister all versions of Cabal which are later than or equal to 1.22 otherwise stuff will probably break too.
+If you're using ghc-mod with packages which use `Build-Type: Custom` you should probably also unregister all versions of Cabal which are later than or equal to 1.22 otherwise stuff will break too.
 
-You're probably competent enough to filter out the offending instances of Cabal from the output of:
+Filter out the offending instances of Cabal from the output of:
 ```
  $ ghc-pkg list | grep Cabal
     Cabal-1.18.0.0
@@ -62,6 +65,7 @@ Then use `ghc-pkg unregister` to make ghc forget about these instances.
 
 ```
 $ ghc-pkg unregister Cabal-1.22.0.0
+[...]
 ```
 
 What is happening here?
