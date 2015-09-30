@@ -4,6 +4,10 @@ None, we have cabal-helper now. Woo :)
 
 # Known issues related to Stack
 
+## It's not working
+
+Make sure the `dist/setup-config` file doesn't exist in your project directory (the directory also containing your `*.cabal` file). When this file exists ghc-mod assumes you want to use cabal-install instead of Stack.
+
 ## readPackageDb: inappropriate type
 ```
 ghc-mod: $HOME/.stack/snapshots/x86_64-linux/lts-2.22/7.8.4/pkgdb/package.cache: GHC.PackageDb.readPackageDb: inappropriate type (not a ghc-pkg db file, wrong file magic number)
