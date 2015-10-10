@@ -1,0 +1,114 @@
+# Making Haskell Even More Fun
+[![Build Status](https://travis-ci.org/kazu-yamamoto/ghc-mod.png)](https://travis-ci.org/kazu-yamamoto/ghc-mod)
+
+ghc-mod is different things depending on who you ask so I have to ask, who are
+you?
+
+<pre>
+<code>
+case you of
+  Haskell Tooling Developer -> <a href="#using-ghc-mod-as-a-library">Using ghc-mod as a library</a>
+  Haskell IDE Developer     -> <a href="#using-ghc-mod-as-a-backend-program">Using ghc-mod as a backend program</a>
+  Haskell Developer         -> <a href="#using-ghc-mod-in-a-development-environment">Using ghc-mod in a development environment</a>
+</code>
+</pre>
+
+## Using ghc-mod as a Library<a name="tool-dev"></a>
+
+Internally ghc-mod uses the Glasgow Haskell Compilers's API to implement most of
+it's functionality.
+
+In order to provide a hassle free experience to users ghc-mod tries hard to
+automatically, and correctly, detect and if needed tweak the environment GHC
+needs. It also handles some of the more cumbersome parts of getting a working
+compiler session up and running.
+
+This functionality can be very useful to all kinds of Haskell development tools
+therefore we expose want to expose all the useful abstractions ghc-mod provides.
+
+Right now the ghc-mod API is pretty messy a result major internal rewrites and
+reorganization. We would like to make a cut during v6.0 or so and completely
+re-do the API but we need more input from downstream tool writers to do that
+properly.
+
+Right now tools like [The Haskell Refactorer (HaRe)]() and [mote]() use this
+environment handling so they can concentrate on their core functionality instead
+of worrying about this.
+
+The library API we have now is mostly a legacy burdon and really deserves a
+major redesign, see [Library API Redesign]() before using it, we might want to
+hear about and consider your use case first.
+
+## Using ghc-mod as a Backend Program<a name="ide-dev"></a>
+
+
+## Using ghc-mod in a Development Environment<a name="haskell-dev"></a>
+
+
+# OLD STUFF
+## Using the stable version
+
+The Emacs front-end is available from
+[*stable* MELPA](http://melpa-stable.milkbox.net/). This package should
+always be compatible with the latest version of ghc-mod from hackage.
+
+To use stable *stable* MELPA add this to your `.emacs`:
+
+```elisp
+(require 'package)
+(add-to-list 'package-archives
+	     '("melpa" . "http://melpa-stable.milkbox.net/packages/"))
+(package-initialize)
+```
+
+With this configuration you can install the Emacs front end from MELPA (the
+package is called `ghc` there, not `ghc-mod`) and install the
+`ghc-mod`/`ghc-modi` binaries from hackage by doing:
+
+```shell
+% cabal update && cabal install ghc-mod
+```
+
+### Nix & NixOS
+
+`ghc-mod` works fine for users of Nix who follow a recent version of the
+package database such as the `nixos-15.09` or `nixos-unstable` channel. Just
+include the package `ghc-mod` into your `ghcWithPackages` environment like any
+other library. The [Nixpkgs Haskell User's
+Guide](http://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download-by-type/doc/manual#users-guide-to-the-haskell-infrastructure)
+covers this subject in great detail.
+
+## Using the development version
+
+The easiest way to hack on ghc-mod is compile it, then add `dist/build/ghc-mod`
+and `dist/build/ghc-modi` to your `PATH` and add the `elisp/` directory to your
+Emacs `load-path`.
+
+Make sure you're not using the MELPA version of `ghc.el` otherwise you might get
+all sorts of nasty conflicts.
+
+
+## Custom ghc-mod cradle
+
+To customize the package databases used by `ghc-mod`, put a file called `ghc-mod.package-db-stack` beside the `.cabal` file with the following syntax:
+
+```
+temp directory root
+package db 1
+...
+package db n
+```
+
+each package database line is either a *path* to a package database, or `global` or `user`.
+
+## IRC
+
+If you have any problems, suggestions, comments swing by
+[\#ghc-mod (web client)](https://kiwiirc.com/client/irc.freenode.org/ghc-mod) on
+Freenode. If you're reporting a bug please also create an issue
+[here](https://github.com/kazu-yamamoto/ghc-mod/issues) so we have a way to contact
+you if you don't have time to stay.
+
+Do hang around for a while if no one answers and repeat your question if you
+still haven't gotten any answer after a day or so. You're most likely to get an
+answer during the day in GMT+1.
