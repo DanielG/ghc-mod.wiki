@@ -1,6 +1,8 @@
 # Making Haskell Even More Fun
 [![Build Status](https://travis-ci.org/kazu-yamamoto/ghc-mod.png)](https://travis-ci.org/kazu-yamamoto/ghc-mod)
 
+&lt;project mission statement goes here&gt;
+
 ghc-mod is different things depending on who you ask so I have to ask, who are
 you?
 
@@ -13,6 +15,10 @@ case you of
 </code>
 </pre>
 
+## Using ghc-mod in a Development Environment<a name="haskell-dev"></a>
+
+## Using ghc-mod as a Backend Program<a name="ide-dev"></a>
+
 ## Using ghc-mod as a Library<a name="tool-dev"></a>
 
 Internally ghc-mod uses the Glasgow Haskell Compilers's API to implement most of
@@ -24,25 +30,21 @@ needs. It also handles some of the more cumbersome parts of getting a working
 compiler session up and running.
 
 This functionality can be very useful to all kinds of Haskell development tools
-therefore we expose want to expose all the useful abstractions ghc-mod provides.
+therefore want to expose all the useful abstractions ghc-mod provides.
 
 Right now the ghc-mod API is pretty messy a result major internal rewrites and
-reorganization. We would like to make a cut during v6.0 or so and completely
-re-do the API but we need more input from downstream tool writers to do that
-properly.
+reorganization coupled with too little time for cleanups. We would like to make
+a cut during v6.0 or so and completely re-do the API but we need more input from
+downstream tool writers to do that properly, see [Library API Redesign](Library-API-Redesign.md).
 
-Right now tools like [The Haskell Refactorer (HaRe)]() and [mote]() use this
-environment handling so they can concentrate on their core functionality instead
-of worrying about this.
+Right now tools like Alanz's [The Haskell Refactorer (HaRe)](https://github.com/alanz/HaRe)
+and [mote](https://github.com/imeckler/mote) use this environment handling so
+they can concentrate on their core functionality instead of worrying about
+environments.
 
-The library API we have now is mostly a legacy burdon and really deserves a
-major redesign, see [Library API Redesign]() before using it, we might want to
-hear about and consider your use case first.
-
-## Using ghc-mod as a Backend Program<a name="ide-dev"></a>
-
-
-## Using ghc-mod in a Development Environment<a name="haskell-dev"></a>
+API "documentation" is here:
+[http://hackage.haskell.org/package/ghc-mod-5.4.0.0/docs/Language-Haskell-GhcMod.html](hackage
+docs).
 
 
 # OLD STUFF
