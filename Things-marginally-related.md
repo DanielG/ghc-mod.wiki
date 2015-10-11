@@ -14,6 +14,10 @@ Basically a list of what other projects are doing to solve similar problems, in 
 
 * Reddit thread: https://www.reddit.com/r/programming/comments/3o4o59/standard_interface_between_a_text_editor_and_an/
 
+* http://company-mode.github.io/ - pluggable completion framework for emacs
+
+* https://github.com/idris-hackers/idris-mode - Idris language support is really good
+
 
 
 
