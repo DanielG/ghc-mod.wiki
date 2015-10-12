@@ -18,10 +18,9 @@ Basically a list of what other projects are doing to solve similar problems, in 
 
 * https://github.com/idris-hackers/idris-mode - Idris language support is really good
 
+* http://andrew.gibiansky.com/blog/ipython/ipython-kernels/ - IPython architecture description
 
-
-
-
+* https://github.com/gibiansky/IHaskell
 
 
 
