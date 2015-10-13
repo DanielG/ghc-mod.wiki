@@ -22,6 +22,13 @@ Basically a list of what other projects are doing to solve similar problems, in 
 
 * https://github.com/gibiansky/IHaskell
 
+* https://www.rust-lang.org/ides.html Rust Language proposed IDE support
+
+
+
+
+
+
 
 
 
