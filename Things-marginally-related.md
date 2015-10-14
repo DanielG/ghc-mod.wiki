@@ -24,7 +24,7 @@ Basically a list of what other projects are doing to solve similar problems, in 
 
 * https://www.rust-lang.org/ides.html Rust Language proposed IDE support
 
-
+* [emacs-devel mailing list: re IDE](https://lists.gnu.org/archive/html/emacs-devel/2015-10/msg00669.html)
 
 
 
