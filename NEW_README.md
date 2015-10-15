@@ -22,8 +22,15 @@ case you of
 #### Emacs
 
 ```elisp
-(add-to-list 'load-path "<wherever>/ghc-mod/elisp")
-;; (setq ghc-debug t)
+(require 'package)
+(add-to-list 'package-archives 
+         '("melpa" . "http://melpa-stable.milkbox.net/packages/"))
+(package-initialize)
+```
+
+```elisp
+;; (add-to-list 'load-path "<wherever>/ghc-mod/elisp") ; if you didn't use ELPA
+;; (setq ghc-debug t) ; enable debug logging 
 (autoload 'ghc-init "ghc" nil t)
 (autoload 'ghc-debug "ghc" nil t)
 (add-hook 'haskell-mode-hook (lambda () (ghc-init)))
