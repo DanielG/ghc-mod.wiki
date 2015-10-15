@@ -17,24 +17,62 @@ case you of
 
 ## Using ghc-mod in a Development Environment<a name="haskell-dev"></a>
 
-### Installing
+To use `ghc-mod` in your development environment of choice you need two things:
 
-#### Emacs
+  - The `ghc-mod` program from the Cabal package of the same name
+  - A ghc-mod frontend to integrate it into your development environment
+
+### Installing the ghc-mod Program
+
+To install the `ghc-mod` program simply run the following command in your home
+directory:
+
+```
+cabal install ghc-mod
+```
+
+If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack]()
+
+This will place the `ghc-mod` executable into `~/.cabal/bin` which you might
+have to [add to your `PATH`]() depending on frontend you are going to use.
+
+#### Adding .cabal/bin to the PATH environment variable
+
+#### Installing the ghc-mod Program using Stack
+
+### Frontend specific installation instructions
+
+#### Emacs (native frontend)
 
 ```elisp
 (require 'package)
-(add-to-list 'package-archives 
+(add-to-list 'package-archives
          '("melpa" . "http://melpa-stable.milkbox.net/packages/"))
 (package-initialize)
 ```
 
 ```elisp
 ;; (add-to-list 'load-path "<wherever>/ghc-mod/elisp") ; if you didn't use ELPA
-;; (setq ghc-debug t) ; enable debug logging 
+;; (setq ghc-debug t) ; enable debug logging
 (autoload 'ghc-init "ghc" nil t)
 (autoload 'ghc-debug "ghc" nil t)
 (add-hook 'haskell-mode-hook (lambda () (ghc-init)))
 ```
+
+### Vim (ghcmod-vim)
+
+https://github.com/eagletmt/ghcmod-vim
+https://github.com/eagletmt/neco-ghc
+
+### Atom (ide-haskell+haskell-ghc-mod)
+
+https://atom.io/packages/ide-haskell
+https://github.com/atom-haskell/ide-haskell
+
+https://atom.io/packages/haskell-ghc-mod
+https://github.com/atom-haskell/haskell-ghc-mod
+
+
 
 ## Using ghc-mod as a Backend Program<a name="ide-dev"></a>
 
