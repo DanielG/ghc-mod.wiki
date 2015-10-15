@@ -17,6 +17,18 @@ case you of
 
 ## Using ghc-mod in a Development Environment<a name="haskell-dev"></a>
 
+### Installing
+
+#### Emacs
+
+```elisp
+(add-to-list 'load-path "<wherever>/ghc-mod/elisp")
+;; (setq ghc-debug t)
+(autoload 'ghc-init "ghc" nil t)
+(autoload 'ghc-debug "ghc" nil t)
+(add-hook 'haskell-mode-hook (lambda () (ghc-init)))
+```
+
 ## Using ghc-mod as a Backend Program<a name="ide-dev"></a>
 
 ## Using ghc-mod as a Library<a name="tool-dev"></a>
