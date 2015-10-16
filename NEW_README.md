@@ -40,6 +40,36 @@ have to [add to your `PATH`]() depending on frontend you are going to use.
 
 #### Installing the ghc-mod Program using Stack
 
+There are two ways to install ghc-mod with Stack:
+
+  - Global installation
+  - Per project installation
+
+First a few words of caution: Since Stack manages and pins GHC versions per
+project you need to make sure the ghc-mod you compiled as part of a global
+installation is linked against the same version of GHC as the project otherwise
+you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/kazu-yamamoto/ghc-mod/wiki#readpackagedb-inappropriate-type).
+
+
+##### Global installation
+
+Simply run the following command in your home directory:
+
+```
+stack --resolver=nightly install ghc-mod
+```
+
+TODO: mention just using lts when that's ready
+
+This will install ghc-mod into `~/.stack/snapshots/x86_64-linux/nightly-*/*/bin/`
+
+The [`--resolver=nightly`](https://www.stackage.org/nightly-2015-10-15/package/ghc-mod-5.4.0.0) is needed until ghc-mod lands in the next Stackage LTS
+release.
+
+##### Per project installation
+
+https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md
+
 ### Frontend specific installation instructions
 
 #### Emacs (native frontend)
