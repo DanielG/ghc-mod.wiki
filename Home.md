@@ -27,7 +27,7 @@ $ stack ghc -- --version
 The Glorious Glasgow Haskell Compilation System, version 7.8.4
 ```
 
-## cabal-helper-wrapper: ghc: [...]: does not exist (No such file or directory) 
+## cabal-helper-wrapper: ghc: [...]: does not exist
 
 Full error message:
 ```
