@@ -26,3 +26,17 @@ VS.
 $ stack ghc -- --version
 The Glorious Glasgow Haskell Compilation System, version 7.8.4
 ```
+
+## cabal-helper-wrapper: ghc: [...]: does not exist (No such file or directory) 
+
+Full error message:
+```
+cabal-helper-wrapper: ghc: readCreateProcess: runInteractiveProcess: exec: does not exist (No such file or directory) 
+```
+
+cabal-helper needs a working `ghc` executable at runtime to build it's wrapper component, when using only Stack's builtin GHC there is no `ghc` on `$PATH` hence this error.
+
+To fix this simply add one of the paths in the output of `printf '%s\n' ~/.stack/programs/*/ghc-*/bin/` to your `$PATH` environment variable.
+
+See https://github.com/kazu-yamamoto/ghc-mod/issues/660
+ 
