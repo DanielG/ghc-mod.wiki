@@ -36,7 +36,11 @@ cabal-helper-wrapper: ghc: readCreateProcess: runInteractiveProcess: exec: does 
 
 cabal-helper needs a working `ghc` executable at runtime to build it's wrapper component, when using only Stack's builtin GHC there is no `ghc` on `$PATH` hence this error.
 
-To fix this simply add one of the paths in the output of `printf '%s\n' ~/.stack/programs/*/ghc-*/bin/` to your `$PATH` environment variable.
+To fix this simply add one of the paths in the output of the following command to your `$PATH` environment variable.
+
+```
+printf '%s\n' ~/.stack/programs/*/ghc-*/bin/
+```
 
 See https://github.com/kazu-yamamoto/ghc-mod/issues/660
  
