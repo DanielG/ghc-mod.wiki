@@ -1,4 +1,4 @@
-# Making Haskell Even More Fun
+# ghc-mod: Making Haskell Even More Fun
 [![Build Status](https://travis-ci.org/kazu-yamamoto/ghc-mod.png)](https://travis-ci.org/kazu-yamamoto/ghc-mod)
 
 &lt;project mission statement goes here&gt;
@@ -31,42 +31,94 @@ directory:
 cabal install ghc-mod
 ```
 
-If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack]()
-
 This will place the `ghc-mod` executable into `~/.cabal/bin` which you might
 have to [add to your `PATH`]() depending on frontend you are going to use.
 
+If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack]()
+
 #### Adding .cabal/bin to the PATH environment variable
 
+How to do this varies with the platform you are using, see below.
+
+##### GNU/Linux
+
+On GNU/Linux the best way to do this is via `.profile`. This file gets sourced
+([shell terminology](https://en.wikipedia.org/wiki/Source_(command))) before
+your session's desktop manager is executed and thus any environment variables
+set in there will propagate down to everything run in your session.
+
+By adding something like the following to `~/.profile` you can extend
+`PATH` to include `~/.cabal/bin`:
+
+```
+# set PATH so it includes Cabals's bin directory if it exists
+if [ -d "$HOME/.cabal/bin" ] ; then
+    PATH="$HOME/.cabal/bin:$PATH"
+fi
+
+```
+
+##### Mac OS X
+
+Unfortunately the beautiful `.profile` trick does not work on OSX since their
+desktop sessions do not source environment variables from any place that can be
+easily altered for a single user.
+
+So we have to resort to a more crude method that requires super user
+priviledges. You can add something like the following to `/etc/launchd.conf`:
+
+```
+setenv PATH /usr/bin:/bin:/usr/local/bin:<home directory>/.cabal/bin
+```
+
+Replace <home directory> with the output of running `echo $HOME` in the shell.
+
+You'll have to reboot for this to take effect.
+
+(See http://serverfault.com/a/277034)
+
 #### Installing the ghc-mod Program using Stack
-
-There are two ways to install ghc-mod with Stack:
-
-  - Global installation
-  - Per project installation
 
 First a few words of caution: Since Stack manages and pins GHC versions per
 project you need to make sure the ghc-mod you compiled as part of a global
 installation is linked against the same version of GHC as the project otherwise
 you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/kazu-yamamoto/ghc-mod/wiki#readpackagedb-inappropriate-type).
 
+There are two ways to install ghc-mod with Stack:
 
-##### Global installation
+  - Global installation
+  - Per project installation
 
-Simply run the following command in your home directory:
+The basic procedure is the same for both only where you have to run the install command differs:
 
 ```
 stack --resolver=nightly install ghc-mod
 ```
 
-TODO: mention just using lts when that's ready
+Note: The [`--resolver=nightly`](https://www.stackage.org//nightly-2015-12-11/package/ghc-mod-5.4.0.0) is needed until ghc-mod lands in the next Stackage LTS
+release, as of December 2015 this is not the case yet.
 
-This will install ghc-mod into `~/.stack/snapshots/x86_64-linux/nightly-*/*/bin/`
+##### Global installation
 
-The [`--resolver=nightly`](https://www.stackage.org/nightly-2015-10-15/package/ghc-mod-5.4.0.0) is needed until ghc-mod lands in the next Stackage LTS
-release.
+Simply run the above command in your _home directory_. This will install ghc-mod
+into `~/.stack/snapshots/*/nightly-*/*/bin/`
 
 ##### Per project installation
+
+(Note: I have not tested this personally)
+
+Simply run the following command in your _project directory_:
+
+Simply run the above command in your _project directory_. This will install
+ghc-mod into `<project directory>/.stack-work/install/*/nightly-*/*/bin/` and also copy the executables to `~/`
+
+
+```
+stack --resolver=nightly install ghc-mod
+```
+
+--no-copy-bins
+
 
 https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md
 
@@ -91,10 +143,14 @@ https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md
 
 ### Vim (ghcmod-vim)
 
+TODO
+
 https://github.com/eagletmt/ghcmod-vim
 https://github.com/eagletmt/neco-ghc
 
 ### Atom (ide-haskell+haskell-ghc-mod)
+
+TODO
 
 https://atom.io/packages/ide-haskell
 https://github.com/atom-haskell/ide-haskell
@@ -103,8 +159,16 @@ https://atom.io/packages/haskell-ghc-mod
 https://github.com/atom-haskell/haskell-ghc-mod
 
 
-
 ## Using ghc-mod as a Backend Program<a name="ide-dev"></a>
+
+Directly using ghc-mod is while still supported for the time being
+discouraged. You should look into working with
+[`haskell-ide-engine`](https://github.com/haskell/haskell-ide-engine) instead.
+
+The `ghc-mod` backend program is somewhat crusty and carries a lot of legacy
+baggage so going forward we would like to see frontends use `haskell-ide-engine`
+instead. There we're trying to get the design right from the beginning and fix
+the fragmentation of the Haskell Tooling Ecosystem along the way.
 
 ## Using ghc-mod as a Library<a name="tool-dev"></a>
 
@@ -120,18 +184,26 @@ This functionality can be very useful to all kinds of Haskell development tools
 therefore want to expose all the useful abstractions ghc-mod provides.
 
 Right now the ghc-mod API is pretty messy a result major internal rewrites and
-reorganization coupled with too little time for cleanups. We would like to make
-a cut during v6.0 or so and completely re-do the API but we need more input from
-downstream tool writers to do that properly, see [Library API Redesign](Library-API-Redesign.md).
+reorganization coupled with too little time for cleanups over the course of
+almost 100 releases! We would like to make a cut during v6.0 or so and
+completely re-do the API but we need more input from downstream tool writers to
+do that properly, see [Library API Redesign](Library-API-Redesign.md).
 
-Right now tools like Alanz's [The Haskell Refactorer (HaRe)](https://github.com/alanz/HaRe)
-and [mote](https://github.com/imeckler/mote) use this environment handling so
-they can concentrate on their core functionality instead of worrying about
+Right now tools like Alanz's
+[The Haskell Refactorer (HaRe)](https://github.com/alanz/HaRe) and
+[mote](https://github.com/imeckler/mote) use this environment handling so they
+can concentrate on their core functionality instead of worrying about
 environments.
+
+Most recently the
+[`haskell-ide-engine`](https://github.com/haskell/haskell-ide-engine) project
+has sprung up and if you're planning to write any kind of tool that needs editor
+integration eventually you should definetly look into that. `haskell-ide-engine`
+does uses `ghc-mod` at it's core so you'll want to be familliar with it either
+way.
 
 API "documentation" is here:
 [Hackage docs](http://hackage.haskell.org/package/ghc-mod-5.4.0.0/docs/Language-Haskell-GhcMod.html).
-
 
 # OLD STUFF
 ## Using the stable version
