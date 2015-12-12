@@ -130,8 +130,7 @@ they can concentrate on their core functionality instead of worrying about
 environments.
 
 API "documentation" is here:
-[http://hackage.haskell.org/package/ghc-mod-5.4.0.0/docs/Language-Haskell-GhcMod.html](hackage
-docs).
+[Hackage docs](http://hackage.haskell.org/package/ghc-mod-5.4.0.0/docs/Language-Haskell-GhcMod.html).
 
 
 # OLD STUFF
