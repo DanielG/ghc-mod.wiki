@@ -78,17 +78,13 @@ You'll have to reboot for this to take effect.
 
 #### Installing the ghc-mod Program using Stack
 
-First a few words of caution: Since Stack manages and pins GHC versions per
-project you need to make sure the ghc-mod you compiled as part of a global
-installation is linked against the same version of GHC as the project otherwise
-you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/kazu-yamamoto/ghc-mod/wiki#readpackagedb-inappropriate-type).
-
 There are two ways to install ghc-mod with Stack:
 
   - Global installation
   - Per project installation
 
-The basic procedure is mostly the same for both but slightly different.
+The basic procedure is mostly the same for both but slightly different. The
+basic command looks like this:
 
 ```
 stack --resolver=nightly install ghc-mod
@@ -99,14 +95,20 @@ release, as of December 2015 this is not the case yet.
 
 ##### Global installation
 
+First a few words of caution: Since Stack manages and pins GHC versions per
+project you need to make sure the ghc-mod you compiled as part of a global
+installation is linked against the same version of GHC as the project otherwise
+you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/kazu-yamamoto/ghc-mod/wiki#readpackagedb-inappropriate-type).
+
 Simply run the above command in your _home directory_. This will install ghc-mod
-into `~/.stack/snapshots/*/nightly-*/*/bin/`
+into `~/.stack/snapshots/*/nightly-*/*/bin/` and also copy the executables to
+`~/.local/bin` which you will want to [add to your `PATH`]().
 
 ##### Per project installation
 
-(Note: I have not tested this personally)
+(Note: This is untested)
 
-Simply run the following command in your _project directory_:
+Run the following command in your _project directory_:
 
 ```
 stack --resolver=nightly install ghc-mod --no-copy-bins
@@ -115,6 +117,10 @@ stack --resolver=nightly install ghc-mod --no-copy-bins
 This will install ghc-mod into `<project directory>/.stack-work/install/*/nightly-*/*/bin/`.
 
 Doing this has the advantage that you build ghc-mod with whatever GHC version your project is using but your frontend either has to support finding ghc-mod in `.stack-work/` or you have to play around with `PATH`.
+
+Once
+[Support switching GHC versions without recompiling ghc-mod, #615](https://github.com/kazu-yamamoto/ghc-mod/issues/615)
+is fixed this should not be required anymore.
 
 (See also: https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md)
 
