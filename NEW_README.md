@@ -128,19 +128,66 @@ is fixed this should not be required anymore.
 
 #### Emacs (native frontend)
 
+
+## Using the stable version
+
+The Emacs front-end is available from
+[*stable* MELPA](http://melpa-stable.milkbox.net/). The *stable* version should
+always be compatible with the latest version of ghc-mod from hackage which is
+not true for plain MELPA!
+
+You can also use a git checkout of the ghc-mod source repository as your source
+for the Elisp code if you prefer.
+
+### With ELPA
+
+To use *stable* MELPA add this to your `.emacs`:
+
 ```elisp
 (require 'package)
 (add-to-list 'package-archives
-         '("melpa" . "http://melpa-stable.milkbox.net/packages/"))
+	     '("melpa" . "http://melpa-stable.milkbox.net/packages/"))
 (package-initialize)
+
+(add-hook 'haskell-mode-hook (lambda () (ghc-init)))
 ```
 
+(See also http://www.emacswiki.org/emacs/ELPA)
+
+With this configuration you can install the Emacs front using:
+
+```
+M-x package-refresh-contents RET
+M-x package-install RET ghc RET
+```
+
+Note: the ELPA package is called `ghc`, not `ghc-mod`
+
+### Without ELPA
+
+Obtain the ghc-mod source somehow and then add this to your `.emacs`
+
 ```elisp
-;; (add-to-list 'load-path "<wherever>/ghc-mod/elisp") ; if you didn't use ELPA
-;; (setq ghc-debug t) ; enable debug logging
+(add-to-list 'load-path "<wherever>/ghc-mod/elisp")
+(setq ghc-debug t) ; enable debug logging
 (autoload 'ghc-init "ghc" nil t)
 (autoload 'ghc-debug "ghc" nil t)
 (add-hook 'haskell-mode-hook (lambda () (ghc-init)))
+```
+
+Make sure the source matches the version of the ghc-mod executables you
+installed otherwise you *will* run into all sorts of trouble.
+
+You can check this by looking at the `ghc-version` variable:
+
+```
+M-x describe-variable RET ghc-version RET
+```
+
+This value should match the output of the following command:
+
+```
+ghc-mod --version
 ```
 
 ### Vim (ghcmod-vim)
@@ -208,28 +255,6 @@ API "documentation" is here:
 [Hackage docs](http://hackage.haskell.org/package/ghc-mod-5.4.0.0/docs/Language-Haskell-GhcMod.html).
 
 # OLD STUFF
-## Using the stable version
-
-The Emacs front-end is available from
-[*stable* MELPA](http://melpa-stable.milkbox.net/). This package should
-always be compatible with the latest version of ghc-mod from hackage.
-
-To use stable *stable* MELPA add this to your `.emacs`:
-
-```elisp
-(require 'package)
-(add-to-list 'package-archives
-	     '("melpa" . "http://melpa-stable.milkbox.net/packages/"))
-(package-initialize)
-```
-
-With this configuration you can install the Emacs front end from MELPA (the
-package is called `ghc` there, not `ghc-mod`) and install the
-`ghc-mod`/`ghc-modi` binaries from hackage by doing:
-
-```shell
-% cabal update && cabal install ghc-mod
-```
 
 ### Nix & NixOS
 
