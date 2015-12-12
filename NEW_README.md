@@ -44,8 +44,8 @@ How to do this varies with the platform you are using, see below.
 
 On GNU/Linux the best way to do this is via `.profile`. This file gets sourced
 ([shell terminology](https://en.wikipedia.org/wiki/Source_(command))) before
-your session's desktop manager is executed and thus any environment variables
-set in there will propagate down to everything run in your session.
+your desktop session is executed and thus any environment variables set in there
+will propagate down to everything run in your session.
 
 By adding something like the following to `~/.profile` you can extend
 `PATH` to include `~/.cabal/bin`:
