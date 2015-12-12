@@ -55,7 +55,6 @@ By adding something like the following to `~/.profile` you can extend
 if [ -d "$HOME/.cabal/bin" ] ; then
     PATH="$HOME/.cabal/bin:$PATH"
 fi
-
 ```
 
 ##### Mac OS X
@@ -89,7 +88,7 @@ There are two ways to install ghc-mod with Stack:
   - Global installation
   - Per project installation
 
-The basic procedure is the same for both only where you have to run the install command differs:
+The basic procedure is mostly the same for both but slightly different.
 
 ```
 stack --resolver=nightly install ghc-mod
@@ -109,18 +108,15 @@ into `~/.stack/snapshots/*/nightly-*/*/bin/`
 
 Simply run the following command in your _project directory_:
 
-Simply run the above command in your _project directory_. This will install
-ghc-mod into `<project directory>/.stack-work/install/*/nightly-*/*/bin/` and also copy the executables to `~/`
-
-
 ```
-stack --resolver=nightly install ghc-mod
+stack --resolver=nightly install ghc-mod --no-copy-bins
 ```
 
---no-copy-bins
+This will install ghc-mod into `<project directory>/.stack-work/install/*/nightly-*/*/bin/`.
 
+Doing this has the advantage that you build ghc-mod with whatever GHC version your project is using but your frontend either has to support finding ghc-mod in `.stack-work/` or you have to play around with `PATH`.
 
-https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md
+(See also: https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md)
 
 ### Frontend specific installation instructions
 
