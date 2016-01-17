@@ -27,6 +27,10 @@ $ stack ghc -- --version
 The Glorious Glasgow Haskell Compilation System, version 7.8.4
 ```
 
+## cannot satisfy -package-id ... is unusable due to missing or recursive dependencies
+
+Same root cause as above: [readPackageDb: inappropriate type](#readpackagedb-inappropriate-type).
+
 ## cabal-helper-wrapper: ghc: [...]: does not exist
 
 Full error message:
