@@ -29,6 +29,12 @@ The Glorious Glasgow Haskell Compilation System, version 7.8.4
 
 ## cannot satisfy -package-id ... is unusable due to missing or recursive dependencies
 
+```
+ghc-mod: <command line>: cannot satisfy -package-id aeson-0.10.0.0-a37a650f6e5d5ca2347967c8f8609dfd: 
+    aeson-0.10.0.0-a37a650f6e5d5ca2347967c8f8609dfd is unusable due to missing or recursive dependencies:
+      attoparsec-0.13.0.1-9f9155916734a226d3befd6aaf235548 base-4.8.2.0-0d6d1084fbc041e1cded9228e80e264d <...>
+    (use -v for more information)
+```
 Same root cause as above: [readPackageDb: inappropriate type](#readpackagedb-inappropriate-type).
 
 ## cabal-helper-wrapper: ghc: [...]: does not exist
