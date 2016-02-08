@@ -1,5 +1,5 @@
 # ghc-mod: Making Haskell Even More Fun
-[![Build Status](https://travis-ci.org/kazu-yamamoto/ghc-mod.png)](https://travis-ci.org/kazu-yamamoto/ghc-mod)
+[![Build Status](https://travis-ci.org/DanielG/ghc-mod.png)](https://travis-ci.org/DanielG/ghc-mod)
 
 &lt;project mission statement goes here&gt;
 
@@ -98,7 +98,7 @@ release, as of December 2015 this is not the case yet.
 First a few words of caution: Since Stack manages and pins GHC versions per
 project you need to make sure the ghc-mod you compiled as part of a global
 installation is linked against the same version of GHC as the project otherwise
-you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/kazu-yamamoto/ghc-mod/wiki#readpackagedb-inappropriate-type).
+you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/DanielG/ghc-mod/wiki#readpackagedb-inappropriate-type).
 
 Simply run the above command in your _home directory_. This will install ghc-mod
 into `~/.stack/snapshots/*/nightly-*/*/bin/` and also copy the executables to
@@ -119,7 +119,7 @@ This will install ghc-mod into `<project directory>/.stack-work/install/*/nightl
 Doing this has the advantage that you build ghc-mod with whatever GHC version your project is using but your frontend either has to support finding ghc-mod in `.stack-work/` or you have to play around with `PATH`.
 
 Once
-[Support switching GHC versions without recompiling ghc-mod, #615](https://github.com/kazu-yamamoto/ghc-mod/issues/615)
+[Support switching GHC versions without recompiling ghc-mod, #615](https://github.com/DanielG/ghc-mod/issues/615)
 is fixed this should not be required anymore.
 
 (See also: https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md)
@@ -293,7 +293,7 @@ each package database line is either a *path* to a package database, or `global`
 If you have any problems, suggestions, comments swing by
 [\#ghc-mod (web client)](https://kiwiirc.com/client/irc.freenode.org/ghc-mod) on
 Freenode. If you're reporting a bug please also create an issue
-[here](https://github.com/kazu-yamamoto/ghc-mod/issues) so we have a way to contact
+[here](https://github.com/DanielG/ghc-mod/issues) so we have a way to contact
 you if you don't have time to stay.
 
 Do hang around for a while if no one answers and repeat your question if you
