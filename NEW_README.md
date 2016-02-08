@@ -64,17 +64,64 @@ desktop sessions do not source environment variables from any place that can be
 easily altered for a single user.
 
 So we have to resort to a more crude method that requires super user
-priviledges. You can add something like the following to `/etc/launchd.conf`:
+priviledges, unless you'd rather not do that in which case see below.
+
+###### With root
+
+You can add something like the following to `/etc/launchd.conf`:
 
 ```
 setenv PATH /usr/bin:/bin:/usr/local/bin:<home directory>/.cabal/bin
 ```
 
-Replace <home directory> with the output of running `echo $HOME` in the shell.
+Replace `<home directory>` with the output of running `echo $HOME` in the shell.
 
 You'll have to reboot for this to take effect.
 
 (See http://serverfault.com/a/277034)
+
+###### Without root
+
+You can also add the PATH setting to all applications where you are likely to
+need it seperately. Usually this is going to be your `$EDITOR` and your
+`$SHELL`.
+
+####### Emacs
+
+In Emacs you can add the following to your `.emacs` configuration [Emacs Manual, The Emacs Initialization File](http://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html):
+
+```
+(setenv "PATH" (concat (getenv "PATH") ":" (getenv "HOME") "/.cabal/bin"))
+(setq exec-path (append exec-path '((concat (getenv "HOME") "/.cabal/bin"))))
+```
+
+Note that here you have to modify both the `PATH` environment variable and the
+regular `exec-path` variable. Emacs initializes `exec-path` with the contents of
+`PATH` on startup but doesn't sync them afterwards so when you use the
+systemwide `PATH` approach you don't need to bother with that.
+
+####### Vim
+
+TODO
+
+####### Shell
+
+Here you can do exactly what we do in the Linux case above but you have to be
+aware that `.profile` is only evaluated by the shell and not your desktop
+environment. So any environment variables you change in there will only apply to
+programs started in a shell.
+
+(Note: inlined from [above]())
+
+By adding something like the following to `~/.profile` you can extend
+`PATH` to include `~/.cabal/bin`:
+
+```
+# set PATH so it includes Cabals's bin directory if it exists
+if [ -d "$HOME/.cabal/bin" ] ; then
+    PATH="$HOME/.cabal/bin:$PATH"
+fi
+```
 
 #### Installing the ghc-mod Program using Stack
 
