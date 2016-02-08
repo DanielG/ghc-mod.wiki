@@ -105,7 +105,7 @@ systemwide `PATH` approach you don't need to bother with that.
 In your [`.vimrc`](http://vimdoc.sourceforge.net/htmldoc/starting.html#vimrc), or in some file sourced from there, you can use [`let`](http://vimdoc.sourceforge.net/htmldoc/eval.html#:let-$) to add to your path:
 
 ```
-let $PATH .= ($HOME . "/.cabal/bin")
+let $PATH .= (":" . $HOME . "/.cabal/bin")
 ```
 
 ####### Shell
