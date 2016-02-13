@@ -37,6 +37,15 @@ ghc-mod: <command line>: cannot satisfy -package-id aeson-0.10.0.0-a37a650f6e5d5
 ```
 Same root cause as above: [readPackageDb: inappropriate type](#readpackagedb-inappropriate-type).
 
+## Failed to load interface for ...
+
+```
+Failed to load interface for ‘Some.Module’ There are files missing in the ‘package-1.2.3’ 
+package,try running 'ghc-pkg check'
+```
+
+Same root cause as above: [readPackageDb: inappropriate type](#readpackagedb-inappropriate-type).
+
 ## cabal-helper-wrapper: ghc: [...]: does not exist
 
 Full error message:
