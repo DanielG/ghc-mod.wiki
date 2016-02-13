@@ -27,6 +27,8 @@ $ stack ghc -- --version
 The Glorious Glasgow Haskell Compilation System, version 7.8.4
 ```
 
+You need to recompile ghc-mod using GHC version 7.8.4 to fix this. Note that you can use the `cabal install` option `--program-suffix=SUFFIX` to append a GHC version number to ghc-mod's executable name so you can keep multiple copies of ghc-mod around without recompiling. There is no frontend support for automatically switching to the right executable though so you'll have to manage that manually using symlinks or a wrapper script. See also [ghc-mod Issue: Support switching GHC versions without recompiling](https://github.com/DanielG/ghc-mod/issues/615)  
+
 ## cannot satisfy -package-id ... is unusable due to missing or recursive dependencies
 
 ```
