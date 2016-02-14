@@ -34,7 +34,7 @@ cabal install ghc-mod
 This will place the `ghc-mod` executable into `~/.cabal/bin` which you might
 have to [add to your `PATH`]() depending on the frontend you are going to use.
 
-If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack]()
+If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack](#installing-the-ghc-mod-program-using-stack)
 
 #### Adding .cabal/bin to the PATH environment variable
 
@@ -116,6 +116,7 @@ environment. So any environment variables you change in there will only apply to
 programs started in a shell.
 
 (Note: inlined from [above]())
+(Note: inlined from [above](#gnulinux))
 
 By adding something like the following to `~/.profile` you can extend
 `PATH` to include `~/.cabal/bin`:
