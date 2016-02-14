@@ -32,7 +32,7 @@ cabal install ghc-mod
 ```
 
 This will place the `ghc-mod` executable into `~/.cabal/bin` which you might
-have to [add to your `PATH`]() depending on frontend you are going to use.
+have to [add to your `PATH`]() depending on the frontend you are going to use.
 
 If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack]()
 
