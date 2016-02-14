@@ -57,7 +57,7 @@ if [ -d "$HOME/.cabal/bin" ] ; then
 fi
 ```
 
-##### Mac OS X
+##### Mac OS X (with root)
 
 Unfortunately the beautiful `.profile` trick does not work on OSX since their
 desktop sessions do not source environment variables from any place that can be
@@ -65,8 +65,6 @@ easily altered for a single user.
 
 So we have to resort to a more crude method that requires super user
 priviledges, unless you'd rather not do that in which case see below.
-
-###### With root
 
 You can add something like the following to `/etc/launchd.conf`:
 
@@ -80,13 +78,17 @@ You'll have to reboot for this to take effect.
 
 (See http://serverfault.com/a/277034)
 
-###### Without root
+##### Mac OS X (without root)
 
 You can also add the PATH setting to all applications where you are likely to
 need it seperately. Usually this is going to be your `$EDITOR` and your
-`$SHELL`.
+`$SHELL`:
 
-####### Emacs
+[Add ghc-mod exe to Emacs]()
+[Add ghc-mod exe to Vim]()
+[Add ghc-mod exe to Shell]()
+
+###### Emacs (OSX)
 
 In Emacs you can add the following to your `.emacs` configuration [Emacs Manual, The Emacs Initialization File](http://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html):
 
@@ -100,7 +102,7 @@ regular `exec-path` variable. Emacs initializes `exec-path` with the contents of
 `PATH` on startup but doesn't sync them afterwards so when you use the
 systemwide `PATH` approach you don't need to bother with that.
 
-####### Vim
+###### Vim (OSX)
 
 In your [`.vimrc`](http://vimdoc.sourceforge.net/htmldoc/starting.html#vimrc), or in some file sourced from there, you can use [`let`](http://vimdoc.sourceforge.net/htmldoc/eval.html#:let-$) to add to your path:
 
@@ -108,14 +110,13 @@ In your [`.vimrc`](http://vimdoc.sourceforge.net/htmldoc/starting.html#vimrc), o
 let $PATH .= (":" . $HOME . "/.cabal/bin")
 ```
 
-####### Shell
+###### Shell (OSX)
 
 Here you can do exactly what we do in the Linux case above but you have to be
 aware that `.profile` is only evaluated by the shell and not your desktop
 environment. So any environment variables you change in there will only apply to
 programs started in a shell.
 
-(Note: inlined from [above]())
 (Note: inlined from [above](#gnulinux))
 
 By adding something like the following to `~/.profile` you can extend
