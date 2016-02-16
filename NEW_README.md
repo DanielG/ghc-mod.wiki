@@ -3,8 +3,8 @@
 
 &lt;project mission statement goes here&gt;
 
-ghc-mod is different things depending on who you ask so I have to ask, who are
-you?
+ghc-mod is different things depending on who you are, so I have to ask: _who are
+you?_
 
 <pre>
 <code>
