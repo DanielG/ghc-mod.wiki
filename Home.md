@@ -1,6 +1,6 @@
 # Known issues related to Cabal
 
-None, we have cabal-helper now. Woo :)
+We don't support Cabal's `new-build` yet.
 
 # Known issues related to Stack
 
