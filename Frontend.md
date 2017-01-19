@@ -72,11 +72,9 @@ https://github.com/eagletmt/neco-ghc
 
 ## Atom (ide-haskell+haskell-ghc-mod)
 
-TODO
+To use `ghc-mod` with Atom you should install
+[`ide-haskell`](https://atom.io/packages/ide-haskell) and the companion
+[`haskell-ghc-mod`](https://atom.io/packages/haskell-ghc-mod). Installation
+instructions can be found here: https://github.com/atom-haskell/ide-haskell.
 
-https://atom.io/packages/ide-haskell
-https://github.com/atom-haskell/ide-haskell
-
-https://atom.io/packages/haskell-ghc-mod
-https://github.com/atom-haskell/haskell-ghc-mod
 
