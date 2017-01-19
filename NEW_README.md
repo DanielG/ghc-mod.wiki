@@ -1,28 +1,23 @@
-# ghc-mod: Making Haskell Even More Fun
-[![Build Status](https://travis-ci.org/DanielG/ghc-mod.png)](https://travis-ci.org/DanielG/ghc-mod)
+# ghc-mod: Happy Haskell Hacking
+[![build status](https://gitlab.com/dxld/ghc-mod/badges/master/build.svg)](https://gitlab.com/dxld/ghc-mod/commits/master)
 
 &lt;project mission statement goes here&gt;
 
-ghc-mod is different things depending on who you are, so I have to ask: _who are
-you?_
+ghc-mod is a couple of different things depending on what you want to do, you
+should read the corresponding section:
 
-<pre>
-<code>
-case you of
-  Haskell Tooling Developer -> <a href="#using-ghc-mod-as-a-library">Using ghc-mod as a library</a>
-  Haskell IDE Developer     -> <a href="#using-ghc-mod-as-a-backend-program">Using ghc-mod as a backend program</a>
-  Haskell Developer         -> <a href="#using-ghc-mod-in-a-development-environment">Using ghc-mod in a development environment</a>
-</code>
-</pre>
+- for [all Haskell developers (Using ghc-mod in your development environment)](#using-ghc-mod-in-your-development-environment)
+- for [people developing Haskell IDEs (Using ghc-mod as an IDE backend program)](#using-ghc-mod-as-an-ide-backend-program)
+- for [developing Haskell tooling (Using ghc-mod as a library)](#using-ghc-mod-as-a-library)
 
-## Using ghc-mod in a Development Environment<a name="haskell-dev"></a>
+## Using ghc-mod in your Development Environment<a name="haskell-dev"></a>
 
 To use `ghc-mod` in your development environment of choice you need two things:
 
   - The `ghc-mod` program from the Cabal package of the same name
   - A ghc-mod frontend to integrate it into your development environment
 
-### Installing the ghc-mod Program
+### Installing the <code>ghc-mod</code> Program
 
 To install the `ghc-mod` program simply run the following command in your home
 directory:
@@ -261,7 +256,7 @@ https://atom.io/packages/haskell-ghc-mod
 https://github.com/atom-haskell/haskell-ghc-mod
 
 
-## Using ghc-mod as a Backend Program<a name="ide-dev"></a>
+## Using ghc-mod as an IDE Backend Program<a name="ide-dev"></a>
 
 Directly using ghc-mod is while still supported for the time being
 discouraged. You should look into working with
@@ -308,6 +303,43 @@ API "documentation" is here:
 [Hackage docs](http://hackage.haskell.org/package/ghc-mod-5.4.0.0/docs/Language-Haskell-GhcMod.html).
 
 # OLD STUFF
+
+
+
+
+
+
+
+
+
+
+
+# Happy Haskell Hacking
+
+[![build status](https://gitlab.com/dxld/ghc-mod/badges/master/build.svg)](https://gitlab.com/dxld/ghc-mod/commits/master)
+
+## Using the stable version
+
+The Emacs front-end is available from
+[*stable* MELPA](https://stable.melpa.org/). This package should
+always be compatible with the latest version of ghc-mod from hackage.
+
+To use stable *stable* MELPA add this to your `.emacs`:
+
+```elisp
+(require 'package)
+(add-to-list 'package-archives
+	     '("melpa" . "https://stable.melpa.org/packages/"))
+(package-initialize)
+```
+
+With this configuration you can install the Emacs front end from MELPA (the
+package is called `ghc` there, not `ghc-mod`) and install the
+`ghc-mod`/`ghc-modi` binaries from hackage by doing:
+
+```shell
+% cabal update && cabal install ghc-mod
+```
 
 ### Nix & NixOS
 
