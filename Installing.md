@@ -1,14 +1,15 @@
 # Installing the ghc-mod Program
 
-To install the `ghc-mod` program simply run the following command in your home
-directory:
+The recommended way to install `ghc-mod` is using `cabal-install`. To install
+the `ghc-mod` program simply run the following command in your home directory:
 
 ```
 cabal install ghc-mod
 ```
 
-This will place the `ghc-mod` executable into `~/.cabal/bin` which you might
-have to [add to your `PATH`]() depending on the frontend you are going to use.
+This will install the `ghc-mod` package and place the `ghc-mod` executable into
+`~/.cabal/bin` which you might have to [add to your `PATH`]() depending on the
+frontend you are going to use.
 
 If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack](#installing-the-ghc-mod-program-using-stack)
 
