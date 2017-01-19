@@ -16,8 +16,8 @@ should read the corresponding section:
 
 To use `ghc-mod` in your development environment of choice you need two things:
 
-  - The `ghc-mod` program included in the package of the same name, see [[Installing]]
-  - A ghc-mod frontend to integrate it into your development environment, see [[Frontend]]
+  - The `ghc-mod` program included in the package of the same name, see [Installing](https://github.com/DanielG/ghc-mod/wiki/Installing)
+  - A ghc-mod frontend to integrate it into your development environment, see [Frontend](https://github.com/DanielG/ghc-mod/wiki/Frontend)
 
 ### Using ghc-mod as an IDE Backend Program<a name="ide-dev"></a>
 
