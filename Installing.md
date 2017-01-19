@@ -4,7 +4,7 @@ The recommended way to install `ghc-mod` is using `cabal-install`. To install
 the `ghc-mod` program simply run the following command in your home directory:
 
 ```
-cabal install ghc-mod
+$ cabal install ghc-mod
 ```
 
 This will install the `ghc-mod` package and place the `ghc-mod` executable into
@@ -49,21 +49,18 @@ You can add something like the following to `/etc/launchd.conf`:
 setenv PATH /usr/bin:/bin:/usr/local/bin:<home directory>/.cabal/bin
 ```
 
-Replace `<home directory>` with the output of running `echo $HOME` in the shell.
+Replace `<home directory>` with the output of running `echo $HOME` in your shell.
 
-You'll have to reboot for this to take effect.
+Once you modified this file you'll have to reboot for the changes to take
+effect.
 
-(See http://serverfault.com/a/277034)
+See http://serverfault.com/a/277034 .
 
 ### Mac OS X (without root)
 
 You can also add the PATH setting to all applications where you are likely to
 need it seperately. Usually this is going to be your `$EDITOR` and your
 `$SHELL`:
-
-[Add ghc-mod exe to Emacs]()
-[Add ghc-mod exe to Vim]()
-[Add ghc-mod exe to Shell]()
 
 #### Emacs (OSX)
 
