@@ -1,17 +1,72 @@
-# Installing the ghc-mod Program
+# Installing the ghc-mod program
 
-The recommended way to install `ghc-mod` is using `cabal-install`. To install
-the `ghc-mod` program simply run the following command in your home directory:
+## Using the <code>cabal</code> tool
+
+The recommended way to install `ghc-mod` is using `cabal`, you can also install
+it using `stack`, see
+[Installing the ghc-mod program using Stack](#installing-the-ghc-mod-program-using-stack). 
+
+To install the `ghc-mod` program simply run the following command in your home
+directory:
 
 ```
 $ cabal install ghc-mod
 ```
 
 This will install the `ghc-mod` package and place the `ghc-mod` executable into
-`~/.cabal/bin` which you might have to [add to your `PATH`]() depending on the
+`~/.cabal/bin` which you might have to [add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable) depending on the
 frontend you are going to use.
 
 If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack](#installing-the-ghc-mod-program-using-stack)
+
+## Using the <code>stack</code> tool
+
+There are two ways to install ghc-mod with Stack:
+
+  - Global installation
+  - Per project installation
+
+The basic procedure is mostly the same for both but slightly different. The
+basic command looks like this:
+
+```
+stack --resolver=nightly install ghc-mod
+```
+
+Note: The [`--resolver=nightly`](https://www.stackage.org//nightly-2015-12-11/package/ghc-mod-5.4.0.0) is needed until ghc-mod lands in the next Stackage LTS
+release, as of December 2015 this is not the case yet.
+
+### Global installation
+
+First a few words of caution: Since Stack manages and pins GHC versions per
+project you need to make sure the ghc-mod you compiled as part of a global
+installation is linked against the same version of GHC as the project otherwise
+you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/DanielG/ghc-mod/wiki#readpackagedb-inappropriate-type).
+
+Simply run the above command in your _home directory_. This will install ghc-mod
+into `~/.stack/snapshots/*/nightly-*/*/bin/` and also copy the executables to
+`~/.local/bin` which you will want to [add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable).
+
+### Per project installation
+
+(Note: This is untested)
+
+Run the following command in your _project directory_:
+
+```
+stack --resolver=nightly install ghc-mod --no-copy-bins
+```
+
+This will install ghc-mod into `<project directory>/.stack-work/install/*/nightly-*/*/bin/`.
+
+Doing this has the advantage that you build ghc-mod with whatever GHC version your project is using but your frontend either has to support finding ghc-mod in `.stack-work/` or you have to play around with `PATH`.
+
+Once
+[Support switching GHC versions without recompiling ghc-mod, #615](https://github.com/DanielG/ghc-mod/issues/615)
+is fixed this should not be required anymore.
+
+(See also: https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md)
+
 
 ## Adding .cabal/bin to the PATH environment variable
 
@@ -102,51 +157,3 @@ if [ -d "$HOME/.cabal/bin" ] ; then
     PATH="$HOME/.cabal/bin:$PATH"
 fi
 ```
-
-## Installing the ghc-mod Program using Stack
-
-There are two ways to install ghc-mod with Stack:
-
-  - Global installation
-  - Per project installation
-
-The basic procedure is mostly the same for both but slightly different. The
-basic command looks like this:
-
-```
-stack --resolver=nightly install ghc-mod
-```
-
-Note: The [`--resolver=nightly`](https://www.stackage.org//nightly-2015-12-11/package/ghc-mod-5.4.0.0) is needed until ghc-mod lands in the next Stackage LTS
-release, as of December 2015 this is not the case yet.
-
-### Global installation
-
-First a few words of caution: Since Stack manages and pins GHC versions per
-project you need to make sure the ghc-mod you compiled as part of a global
-installation is linked against the same version of GHC as the project otherwise
-you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/DanielG/ghc-mod/wiki#readpackagedb-inappropriate-type).
-
-Simply run the above command in your _home directory_. This will install ghc-mod
-into `~/.stack/snapshots/*/nightly-*/*/bin/` and also copy the executables to
-`~/.local/bin` which you will want to [add to your `PATH`]().
-
-### Per project installation
-
-(Note: This is untested)
-
-Run the following command in your _project directory_:
-
-```
-stack --resolver=nightly install ghc-mod --no-copy-bins
-```
-
-This will install ghc-mod into `<project directory>/.stack-work/install/*/nightly-*/*/bin/`.
-
-Doing this has the advantage that you build ghc-mod with whatever GHC version your project is using but your frontend either has to support finding ghc-mod in `.stack-work/` or you have to play around with `PATH`.
-
-Once
-[Support switching GHC versions without recompiling ghc-mod, #615](https://github.com/DanielG/ghc-mod/issues/615)
-is fixed this should not be required anymore.
-
-(See also: https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md)
