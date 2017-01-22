@@ -4,7 +4,7 @@
 
 The recommended way to install `ghc-mod` is using `cabal`, you can also install
 it using `stack`, see
-[Installing the ghc-mod program using Stack](#installing-the-ghc-mod-program-using-stack). 
+[Installing the ghc-mod program using Stack](#using-the-stack-tool). 
 
 To install the `ghc-mod` program simply run the following command in your home
 directory:
@@ -26,26 +26,26 @@ There are two ways to install ghc-mod with Stack:
   - Global installation
   - Per project installation
 
-The basic procedure is mostly the same for both but slightly different. The
-basic command looks like this:
-
-```
-stack --resolver=nightly install ghc-mod
-```
-
-Note: The [`--resolver=nightly`](https://www.stackage.org//nightly-2015-12-11/package/ghc-mod-5.4.0.0) is needed until ghc-mod lands in the next Stackage LTS
-release, as of December 2015 this is not the case yet.
+The basic procedure is almost the same for both but slightly different so beware.
 
 ### Global installation
 
 First a few words of caution: Since Stack manages and pins GHC versions per
 project you need to make sure the ghc-mod you compiled as part of a global
 installation is linked against the same version of GHC as the project otherwise
-you will most likely get errors looking like this: [`readPackageDb: inappropriate type`](https://github.com/DanielG/ghc-mod/wiki#readpackagedb-inappropriate-type).
+you will most likely get bizarre looking errors.
 
-Simply run the above command in your _home directory_. This will install ghc-mod
-into `~/.stack/snapshots/*/nightly-*/*/bin/` and also copy the executables to
-`~/.local/bin` which you will want to [add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable).
+
+Simply run the command below in your _home directory_. 
+
+
+```
+stack install ghc-mod
+````
+
+This will install ghc-mod into `~/.stack/snapshots/*/nightly-*/*/bin/` and also
+copy the executables to `~/.local/bin` which you will want to
+[add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable).
 
 ### Per project installation
 
