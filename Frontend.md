@@ -38,7 +38,9 @@ Note: the ELPA package is called `ghc`, not `ghc-mod`
 
 #### Without ELPA
 
-Obtain the ghc-mod source somehow and then add this to your `.emacs`
+To install the ghc-mod Emacs frontend without ELPA you need to obtain the
+ghc-mod source code either through git or via a tarball and then add this to
+your `.emacs`:
 
 ```elisp
 (add-to-list 'load-path "<wherever>/ghc-mod/elisp")
@@ -47,6 +49,9 @@ Obtain the ghc-mod source somehow and then add this to your `.emacs`
 (autoload 'ghc-debug "ghc" nil t)
 (add-hook 'haskell-mode-hook (lambda () (ghc-init)))
 ```
+
+You'll have to replace `<wherever>` by the location you chose to put the ghc-mod
+source directory in.
 
 Make sure the source matches the version of the ghc-mod executables you
 installed otherwise you *will* run into all sorts of trouble.
@@ -60,7 +65,7 @@ M-x describe-variable RET ghc-version RET
 This value should match the output of the following command:
 
 ```
-ghc-mod --version
+$ ghc-mod --version
 ```
 
 ## Vim (ghcmod-vim)
