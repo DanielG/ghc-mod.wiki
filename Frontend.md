@@ -70,10 +70,53 @@ $ ghc-mod --version
 
 ## Vim (ghcmod-vim)
 
-TODO
+Since Vim didn't have a built-in package manager until version 8, there are
+numerous external ones written by members of the community. One of the newer
+ones is [vim-plug], which the rest of this section will use. The most relevant
+features for this guide are that it can install packages straight from Git
+repositories, and can run a shell command such as `make` whenever a certain
+package is updated. Since vim-plug is more convenient, it is suggested to use it
+even with Vim 8.
 
-https://github.com/eagletmt/ghcmod-vim
-https://github.com/eagletmt/neco-ghc
+Install vim-plug by putting a single file, [`plug.vim`], into Vim's auto-load
+directory (`~/.vim/autoload` for normal Vim, or `~/.config/nvim/autoload` for
+NeoVim).
+
+Most features of ghc-mod are provided by the plugin [ghcmod-vim]. Name
+completion is handled by a separate package, [neco-ghc], which provides support
+for Vim's built-in omni completion, and also Just Works with [neocomplete] or
+[deoplete] (deoplete is faster, but only works with NeoVim). If you decide to
+use neocomplete, then it depends on [vimproc] to load completions
+asynchronously.
+
+[vim-plug]: https://github.com/junegunn/vim-plug
+[ghcmod-vim]: https://github.com/eagletmt/ghcmod-vim
+[neco-ghc]: https://github.com/eagletmt/neco-ghc
+[neocomplete]: https://github.com/Shougo/neocomplete.vim
+[deoplete]: https://github.com/Shougo/deoplete.nvim
+[`plug.vim`]: https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+
+
+An example `.vimrc` using vim-plug and neocomplete:
+
+```vim
+call plug#begin('~/.vim/plugged')
+
+Plug 'eagletmt/ghcmod-vim', {'for': 'haskell'}
+Plug 'Shougo/vimproc.vim', {'do': 'make'}
+Plug 'Shougo/neocomplete.vim', {'for': 'haskell'}
+Plug 'eagletmt/neco-ghc', {'for': 'haskell'}
+
+call plug#end()
+
+" Use neco-ghc for completion
+autocmd FileType haskell setlocal omnifunc=necoghc#omnifunc
+```
+
+After editing, make Vim reread the file with `:source %`, and then install the
+plugins with `:PlugInstall`. You can update the plugins periodically with
+`:PlugUpdate`.
+
 
 ## Atom (ide-haskell+haskell-ghc-mod)
 
