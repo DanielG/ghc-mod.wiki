@@ -94,6 +94,7 @@ asynchronously.
 [neco-ghc]: https://github.com/eagletmt/neco-ghc
 [neocomplete]: https://github.com/Shougo/neocomplete.vim
 [deoplete]: https://github.com/Shougo/deoplete.nvim
+[vimproc]: https://github.com/Shougo/vimproc.vim
 [`plug.vim`]: https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
 
