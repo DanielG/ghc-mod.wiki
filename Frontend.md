@@ -89,6 +89,9 @@ for Vim's built-in omni completion, and also Just Works with [neocomplete] or
 use neocomplete, then it depends on [vimproc] to load completions
 asynchronously.
 
+Keep in mind that at the moment, ghcmod-vim doesn't keep ghc-mod loaded in
+the background, so it can be quite slow at times.
+
 [vim-plug]: https://github.com/junegunn/vim-plug
 [ghcmod-vim]: https://github.com/eagletmt/ghcmod-vim
 [neco-ghc]: https://github.com/eagletmt/neco-ghc
