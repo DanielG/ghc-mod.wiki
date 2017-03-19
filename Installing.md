@@ -74,26 +74,35 @@ How to do this varies with the platform you are using, see below.
 
 ### GNU/Linux
 
-On GNU/Linux the best way to do this is via `.profile`. This file gets sourced
+On GNU/Linux one way to add a directory to the executable search path for
+desktop sessions is via `.xsessionrc`. This file gets sourced
 ([shell terminology](https://en.wikipedia.org/wiki/Source_(command))) before
-your desktop session is executed and thus any environment variables set in there
-will propagate down to everything run in your session.
+your desktop/window manager is executed and thus any environment variables set
+in this script will propagate down to everything you run in this session.
 
-By adding something like the following to `~/.profile` you can extend
-`PATH` to include `~/.cabal/bin`:
+By adding something like the following to `~/.xsessionrc` you can extend `PATH`
+to include `~/.cabal/bin` and `~/.local/bin` (only needed for stack). If the
+file doesn't exist yet you'll need to create it.
 
 ```
-# set PATH so it includes Cabals's bin directory if it exists
+# add Cabal's bin directory to the executable search PATH if it exists
 if [ -d "$HOME/.cabal/bin" ] ; then
     PATH="$HOME/.cabal/bin:$PATH"
 fi
+
+# add Stack's bin directory to the executable search PATH if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
 ```
+
+See also: 
+[Debian Wiki EnvironmentVariables Page](https://wiki.debian.org/EnvironmentVariables?action=recall&rev=18#Quick_guide)
 
 ### Mac OS X (with root)
 
-Unfortunately the beautiful `.profile` trick does not work on OSX since their
-desktop sessions do not source environment variables from any place that can be
-easily altered for a single user.
+Unfortunately on OSX desktop sessions do not source environment variables from
+any place that can be easily altered for a single user.
 
 So we have to resort to a more crude method that requires super user
 priviledges, unless you'd rather not do that in which case see below.
@@ -101,7 +110,7 @@ priviledges, unless you'd rather not do that in which case see below.
 You can add something like the following to `/etc/launchd.conf`:
 
 ```
-setenv PATH /usr/bin:/bin:/usr/local/bin:<home directory>/.cabal/bin
+setenv PATH /usr/bin:/bin:/usr/local/bin:<home directory>/.cabal/bin:<home directory>/.local/bin
 ```
 
 Replace `<home directory>` with the output of running `echo $HOME` in your shell.
@@ -122,8 +131,8 @@ need it seperately. Usually this is going to be your `$EDITOR` and your
 In Emacs you can add the following to your `.emacs` configuration [Emacs Manual, The Emacs Initialization File](http://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html):
 
 ```
-(setenv "PATH" (concat (getenv "PATH") ":" (getenv "HOME") "/.cabal/bin"))
-(setq exec-path (append exec-path '((concat (getenv "HOME") "/.cabal/bin"))))
+(setenv "PATH" (concat (getenv "PATH") ":" (getenv "HOME") "/.cabal/bin" ":" (getenv "HOME") "/.local/bin"))
+(setq exec-path (append exec-path (list (concat (getenv "HOME") "/.cabal/bin") (concat (getenv "HOME") "/.local/bin"))))
 ```
 
 Note that here you have to modify both the `PATH` environment variable and the
@@ -136,24 +145,6 @@ systemwide `PATH` approach you don't need to bother with that.
 In your [`.vimrc`](http://vimdoc.sourceforge.net/htmldoc/starting.html#vimrc), or in some file sourced from there, you can use [`let`](http://vimdoc.sourceforge.net/htmldoc/eval.html#:let-$) to add to your path:
 
 ```
-let $PATH .= (":" . $HOME . "/.cabal/bin")
+let $PATH .= (":" . $HOME . "/.cabal/bin" . ":" . $HOME . "/.local/bin")
 ```
 
-#### Shell (OSX)
-
-Here you can do exactly what we do in the Linux case above but you have to be
-aware that `.profile` is only evaluated by the shell and not your desktop
-environment. So any environment variables you change in there will only apply to
-programs started in a shell.
-
-(Note: inlined from [above](#gnulinux))
-
-By adding something like the following to `~/.profile` you can extend
-`PATH` to include `~/.cabal/bin`:
-
-```
-# set PATH so it includes Cabals's bin directory if it exists
-if [ -d "$HOME/.cabal/bin" ] ; then
-    PATH="$HOME/.cabal/bin:$PATH"
-fi
-```
