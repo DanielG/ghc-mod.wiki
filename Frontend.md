@@ -127,6 +127,6 @@ plugins with `:PlugInstall`. You can update the plugins periodically with
 To use `ghc-mod` with Atom you should install
 [`ide-haskell`](https://atom.io/packages/ide-haskell) and the companion
 [`haskell-ghc-mod`](https://atom.io/packages/haskell-ghc-mod). Installation
-instructions can be found here: https://github.com/atom-haskell/ide-haskell.
+instructions can be found here: https://atom-haskell.github.io/installation/installing-binary-dependencies/.
 
 
