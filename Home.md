@@ -51,6 +51,8 @@ ghc-mod version in use for that project. The `stack exec` command will run Emacs
 (or your editor of choice) with a modified environment which (among other
 things) adds the project-local binary installation directory to `PATH`.
 
+We are working on a more permanent fix for this, see [ghc-mod Issue: Implement worker/wrapper split, support multiple GHC versions](https://github.com/DanielG/ghc-mod/issues/615).
+
 ## readPackageDb: inappropriate type
 ```
 ghc-mod: $HOME/.stack/snapshots/x86_64-linux/lts-2.22/7.8.4/pkgdb/package.cache: GHC.PackageDb.readPackageDb: inappropriate type (not a ghc-pkg db file, wrong file magic number)
