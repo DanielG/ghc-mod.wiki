@@ -8,6 +8,29 @@ We don't support Cabal's `new-build` yet.
 
 Make sure the `dist/setup-config` file doesn't exist in your project directory (the directory also containing your `*.cabal` file). When this file exists ghc-mod assumes you want to use cabal-install instead of Stack.
 
+## Most common Stack related issue
+
+Most ghc-mod+Stack issues have to do with a GHC version mismatch.
+
+ghc-mod once compiled is bound to one version of GHC since we link against the
+GHC API library. This used to not be a very big problem but since Stack made it
+exceedingly easy to use more than one version of GHC without even realising. 
+
+Many users report success with starting their editors/IDEs or shells with `stack
+exec` inside the project they are working on after installing ghc-mod locally
+inside that project, for example:
+
+```
+$ cd my/super/cool/project/
+$ stack install ghc-mod
+$ stack exec -- emacs
+```
+
+The install command only needs to be run once unless you want to upgrade the
+ghc-mod version in use for that project. The `stack exec` command will run Emacs
+(or your editor of choice) with a modified environment which (among other
+things) adds the project-local binary installation directory to `PATH`.
+
 ## readPackageDb: inappropriate type
 ```
 ghc-mod: $HOME/.stack/snapshots/x86_64-linux/lts-2.22/7.8.4/pkgdb/package.cache: GHC.PackageDb.readPackageDb: inappropriate type (not a ghc-pkg db file, wrong file magic number)
@@ -64,4 +87,3 @@ printf '%s\n' ~/.stack/programs/*/ghc-*/bin/
 ```
 
 See https://github.com/kazu-yamamoto/ghc-mod/issues/660
- 
