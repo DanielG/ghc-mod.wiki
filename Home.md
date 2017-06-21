@@ -1,6 +1,9 @@
 # Known issues related to Cabal
 
-We don't support Cabal's `new-build` yet.
+- We don't support Cabal's `new-build` yet :(
+- You need to recompile ghc-mod when you change GHC versions, just run `cabal
+  install ghc-mod` again and you're good. We are working on a permanent fix for
+  this, see [ghc-mod Issue: Implement worker/wrapper split, support multiple GHC versions](https://github.com/DanielG/ghc-mod/issues/615).
 
 # Known issues related to Stack
 
