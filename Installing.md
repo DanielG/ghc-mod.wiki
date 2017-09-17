@@ -9,8 +9,8 @@ install it using `stack`, see
 ### Checking and installing prerequisites
 
 Starting with ghc-mod version 5.9.0.0 you need a more recent version of `cabal`
-(1.24) than is contained in most distributions. To check which version you have
-on your system run:
+, namely Cabal-1.24.0.0, than is contained in most distributions. To check which
+version you have on your system run:
 
 ```
 $ cabal --version
@@ -18,9 +18,9 @@ cabal-install version 1.24.0.2
 compiled using version 1.24.2.0 of the Cabal library
 ```
 
-You'll want to see something like `cabal-install version 1.24.X.Y`. If this is
-not the case we first need to install a more recent version of the `cabal` tool
-(which is part of the `cabal-install` package) by running the following command
+You'll want to see a `cabal-install` version greater than 1.24. If this is not
+the case we first need to install a more recent version of the `cabal` tool,
+which is part of the `cabal-install` package, by running the following command
 in your home directory:
 
 ```
@@ -30,8 +30,9 @@ $ cabal install cabal-install
 This will install the `cabal` executable into `~/.cabal/bin`. If you want you
 can
 [add this directory to your `PATH`](#adding-cabalbin-to-the-path-environment-variable)
-but you can also just refer to the executable by its full path path for the
-purposes of installing ghc-mod.
+which is assumed below but you can also just refer to the executable by its full
+path for the purposes of installing ghc-mod. Just replace `cabal` in the
+instructions below by `~/.cabal/bin/cabal`.
 
 ### Actually installing ghc-mod
 
@@ -57,17 +58,19 @@ There are two ways to install ghc-mod with Stack:
   - Global installation
   - Per project installation
 
-The basic procedure is almost the same for both but slightly different so beware.
+The basic procedure is almost the same for both but slightly different so
+beware.
 
 ### Global installation
 
 First a few words of caution: Since Stack manages and pins GHC versions per
-project you need to make sure the ghc-mod you compiled as part of a global
-installation is linked against the same version of GHC as the project otherwise
-you will most likely get bizarre looking errors.
+project you need to make sure the ghc-mod you compile as part of a global
+installation is linked against the same version of GHC as the project(s) you are
+going to work with otherwise you will most likely get nothing but bizarre
+looking errors.
 
 
-Simply run the command below in your _home directory_. 
+To run the installation simply run the command below in your _home directory_.
 
 
 ```
