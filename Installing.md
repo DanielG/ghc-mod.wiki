@@ -19,7 +19,7 @@ compiled using version 1.24.2.0 of the Cabal library
 ```
 
 You'll want to see a `cabal-install` version greater than 1.24. If this is not
-the case we first need to install a more recent version of the `cabal` tool,
+the case you first need to install a more recent version of the `cabal` tool,
 which is part of the `cabal-install` package, by running the following command
 in your home directory:
 
@@ -36,7 +36,7 @@ instructions below by `~/.cabal/bin/cabal`.
 
 ### Actually installing ghc-mod
 
-Now we're ready to actually install the `ghc-mod` program. Simply run the
+Now you're ready to actually install the `ghc-mod` program. Simply run the
 following command in your home directory:
 
 ```
