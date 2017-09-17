@@ -77,9 +77,8 @@ To run the installation simply run the command below in your _home directory_.
 stack install ghc-mod
 ````
 
-This will install ghc-mod into `~/.stack/snapshots/*/nightly-*/*/bin/` and also
-copy the executables to `~/.local/bin` which you will want to
-[add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable).
+This will install the ghc-mod executables into `~/.local/bin` which you will
+want to [add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable).
 
 ### Per project installation
 
@@ -88,18 +87,21 @@ copy the executables to `~/.local/bin` which you will want to
 Run the following command in your _project directory_:
 
 ```
-stack --resolver=nightly install ghc-mod --no-copy-bins
+stack install ghc-mod --no-copy-bins
 ```
 
-This will install ghc-mod into `<project directory>/.stack-work/install/*/nightly-*/*/bin/`.
+This will install ghc-mod into
+`<project directory>/.stack-work/install/*/*/*/bin/`.
 
-Doing this has the advantage that you build ghc-mod with whatever GHC version your project is using but your frontend either has to support finding ghc-mod in `.stack-work/` or you have to play around with `PATH`.
+Doing this has the advantage that you build ghc-mod with whatever GHC version
+your project is using but your frontend either has to support finding ghc-mod in
+`.stack-work/` or you have to play around with `PATH`.
 
 Once
 [Support switching GHC versions without recompiling ghc-mod, #615](https://github.com/DanielG/ghc-mod/issues/615)
 is fixed this should not be required anymore.
 
-(See also: https://git.gnu.io/snowdrift/snowdrift/blob/master/TEXTEDITORS.md)
+(See also: https://git.snowdrift.coop/sd/snowdrift/blob/master/TEXTEDITORS.md)
 
 
 ## Adding .cabal/bin to the PATH environment variable
