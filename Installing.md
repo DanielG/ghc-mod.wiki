@@ -2,22 +2,53 @@
 
 ## Using the <code>cabal</code> tool
 
-The recommended way to install `ghc-mod` is using `cabal`, you can also install
-it using `stack`, see
-[Installing the ghc-mod program using Stack](#using-the-stack-tool). 
+The recommended way to install `ghc-mod` is using `cabal`, however you can also
+install it using `stack`, see
+[Installing the ghc-mod program using Stack](#using-the-stack-tool).
 
-To install the `ghc-mod` program simply run the following command in your home
-directory:
+### Checking and installing prerequisites
+
+Starting with ghc-mod version 5.9.0.0 you need a more recent version of `cabal`
+(1.24) than is contained in most distributions. To check which version you have
+on your system run:
+
+```
+$ cabal --version
+cabal-install version 1.24.0.2
+compiled using version 1.24.2.0 of the Cabal library
+```
+
+You'll want to see something like `cabal-install version 1.24.X.Y`. If this is
+not the case we first need to install a more recent version of the `cabal` tool
+(which is part of the `cabal-install` package) by running the following command
+in your home directory:
+
+```
+$ cabal install cabal-install
+```
+
+This will install the `cabal` executable into `~/.cabal/bin`. If you want you
+can
+[add this directory to your `PATH`](#adding-cabalbin-to-the-path-environment-variable)
+but you can also just refer to the executable by its full path path for the
+purposes of installing ghc-mod.
+
+### Actually installing ghc-mod
+
+Now we're ready to actually install the `ghc-mod` program. Simply run the
+following command in your home directory:
 
 ```
 $ cabal install ghc-mod
 ```
 
 This will install the `ghc-mod` package and place the `ghc-mod` executable into
-`~/.cabal/bin` which you might have to [add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable) depending on the
-frontend you are going to use.
+`~/.cabal/bin` which you might have to
+[add to your `PATH`](#adding-cabalbin-to-the-path-environment-variable)
+depending on the frontend you are going to use.
 
-If you would rather use [Stack](https://github.com/commercialhaskell/stack) see here: [Installing the ghc-mod Program using Stack](#installing-the-ghc-mod-program-using-stack)
+That's it, now go figure out which [[Frontend]] you're going to use and how to
+configure it.
 
 ## Using the <code>stack</code> tool
 
@@ -128,7 +159,8 @@ need it seperately. Usually this is going to be your `$EDITOR` and your
 
 #### Emacs (OSX)
 
-In Emacs you can add the following to your `.emacs` configuration [Emacs Manual, The Emacs Initialization File](http://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html):
+In Emacs you can add the following to your `.emacs` configuration
+[Emacs Manual, The Emacs Initialization File](http://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html):
 
 ```
 (setenv "PATH" (concat (getenv "PATH") ":" (getenv "HOME") "/.cabal/bin" ":" (getenv "HOME") "/.local/bin"))
