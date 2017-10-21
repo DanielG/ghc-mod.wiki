@@ -19,8 +19,10 @@ To use *stable* MELPA add this to your `.emacs`:
 ```elisp
 (require 'package)
 (add-to-list 'package-archives
-	     '("melpa" . "http://melpa-stable.milkbox.net/packages/"))
+	     '("melpa" . "https://stable.melpa.org/packages/"))
 (package-initialize)
+
+;; ... install the "ghc" package using `M-x package-list-packages' ...
 
 (add-hook 'haskell-mode-hook (lambda () (ghc-init)))
 ```
