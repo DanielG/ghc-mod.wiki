@@ -34,6 +34,9 @@ which is assumed below but you can also just refer to the executable by its full
 path for the purposes of installing ghc-mod. Just replace `cabal` in the
 instructions below by `~/.cabal/bin/cabal`.
 
+Note: You may need to install `happy` as well (`cabal install happy`) to get `ghc-mod` to
+successfully install.
+
 ### Actually installing ghc-mod
 
 Now you're ready to actually install the `ghc-mod` program. Simply run the
