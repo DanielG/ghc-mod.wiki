@@ -24,7 +24,7 @@ To use *stable* MELPA add this to your `.emacs`:
 
 ;; ... install the "ghc" package using `M-x package-list-packages' ...
 
-(add-hook 'haskell-mode-hook (lambda () (ghc-init)))
+(add-hook 'haskell-mode-hook #'ghc-init)
 ```
 
 (See also http://www.emacswiki.org/emacs/ELPA)
@@ -49,7 +49,7 @@ your `.emacs`:
 (setq ghc-debug t) ; enable debug logging
 (autoload 'ghc-init "ghc" nil t)
 (autoload 'ghc-debug "ghc" nil t)
-(add-hook 'haskell-mode-hook (lambda () (ghc-init)))
+(add-hook 'haskell-mode-hook #'ghc-init)
 ```
 
 You'll have to replace `<wherever>` by the location you chose to put the ghc-mod
